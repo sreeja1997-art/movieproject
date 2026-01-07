@@ -1,0 +1,27 @@
+{% extends 'base.html' %} 
+{% block body %}
+<div class="d-flex m-5">
+ 
+    <div>
+      <img src="{{movie.image.url}}" width="600px" height="600px" alt="">
+    </div>
+
+
+    <!-- content section -->
+
+   <div class="ms-5 d-flex flex-column">
+    <h1>{{movie.name}}</h1>
+    <h3>{{movie.year}} </h3>
+    <p>{{movie.desc}} </p>
+
+    <div class="mt-3">
+     <a class="btn btn-warning me-2"href="{% url 'myapp:update' movie.id %}">Update</a>
+
+     <a class="btn btn-danger"href="{% url 'myapp:delete' movie.id %}">Delete</a>
+
+   </div>
+ </div>
+
+</div>
+
+{% endblock %}
